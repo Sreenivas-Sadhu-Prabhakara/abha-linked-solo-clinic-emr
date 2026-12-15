@@ -48,8 +48,7 @@ class ClinicProfile {
   Map<String, dynamic> toJson() => <String, dynamic>{
     if (doctorName.isNotEmpty) 'doctorName': doctorName,
     if (clinicName.isNotEmpty) 'clinicName': clinicName,
-    if (registrationNumber.isNotEmpty)
-      'registrationNumber': registrationNumber,
+    if (registrationNumber.isNotEmpty) 'registrationNumber': registrationNumber,
   };
 
   static ClinicProfile fromJson(Object? raw) {
@@ -181,9 +180,7 @@ class Chart {
     for (final p in patients) {
       for (final v in records.currentFor(p.id)) {
         final at = v.record.encounterAt;
-        if (at.year == day.year &&
-            at.month == day.month &&
-            at.day == day.day) {
+        if (at.year == day.year && at.month == day.month && at.day == day.day) {
           out.add(v);
         }
       }
@@ -227,9 +224,7 @@ class Chart {
     if (!hasPatient(disclosure.patientId)) {
       throw StateError(RecordRefusal.unknownPatient.message);
     }
-    return copyWith(
-      disclosures: <Disclosure>[...disclosures, disclosure],
-    );
+    return copyWith(disclosures: <Disclosure>[...disclosures, disclosure]);
   }
 
   Chart copyWith({
@@ -266,7 +261,8 @@ class Chart {
     'disclosures': disclosures.map((d) => d.toJson()).toList(),
     // A note to whoever opens this file outside the app. It is data, not a
     // claim the app makes about itself anywhere else.
-    'abdm': 'not connected; ABHA identifiers here are recorded locally and '
+    'abdm':
+        'not connected; ABHA identifiers here are recorded locally and '
         'are not verified with ABDM',
   };
 

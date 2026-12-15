@@ -29,7 +29,9 @@ class PatientScreen extends StatelessWidget {
       // The only way here is deleting the whole store from another screen.
       return Scaffold(
         appBar: AppBar(title: const Text('Patient')),
-        body: const Center(child: Text('This chart is no longer on the device.')),
+        body: const Center(
+          child: Text('This chart is no longer on the device.'),
+        ),
       );
     }
 
@@ -90,10 +92,7 @@ class PatientScreen extends StatelessWidget {
               label: const Text('Prepare a copy to hand over'),
             ),
             const SizedBox(height: 24),
-            Text(
-              'Records',
-              style: Theme.of(context).textTheme.titleLarge,
-            ),
+            Text('Records', style: Theme.of(context).textTheme.titleLarge),
             const SizedBox(height: 4),
             Text(
               current.isEmpty
@@ -224,7 +223,8 @@ class _AbhaCard extends StatelessWidget {
           const NoticeBox(
             icon: Icons.badge_outlined,
             title: 'No ABHA recorded',
-            text: 'The chart works without one. You can record the number from '
+            text:
+                'The chart works without one. You can record the number from '
                 'the patient\'s card at any time.',
           ),
           const SizedBox(height: 8),
@@ -278,10 +278,7 @@ class _RecordTile extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 10),
       clipBehavior: Clip.antiAlias,
       child: ListTile(
-        contentPadding: const EdgeInsets.symmetric(
-          horizontal: 14,
-          vertical: 8,
-        ),
+        contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
         leading: Icon(
           record.kind == RecordKind.prescription
               ? Icons.medication_outlined
@@ -297,10 +294,7 @@ class _RecordTile extends StatelessWidget {
             const SizedBox(width: 8),
             if (isAmended)
               Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 8,
-                  vertical: 2,
-                ),
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                 decoration: BoxDecoration(
                   color: AppTheme.flag(scheme).withValues(alpha: 0.16),
                   borderRadius: BorderRadius.circular(999),

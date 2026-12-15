@@ -26,11 +26,7 @@ Future<VisitNote?> openVisitNoteSheet(
 }
 
 class VisitNoteSheet extends StatefulWidget {
-  const VisitNoteSheet({
-    required this.patientId,
-    this.amending,
-    super.key,
-  });
+  const VisitNoteSheet({required this.patientId, this.amending, super.key});
 
   final String patientId;
   final VisitNote? amending;
@@ -123,8 +119,10 @@ class _VisitNoteSheetState extends State<VisitNoteSheet> {
     if (note == null) {
       messenger.showSnackBar(
         const SnackBar(
-          content: Text('The chart would not accept that note. Nothing was '
-              'written.'),
+          content: Text(
+            'The chart would not accept that note. Nothing was '
+            'written.',
+          ),
         ),
       );
       return;
@@ -157,7 +155,8 @@ class _VisitNoteSheetState extends State<VisitNoteSheet> {
                 tone: NoticeTone.warn,
                 icon: Icons.history_edu_outlined,
                 title: 'This does not change the old note',
-                text: 'Saving writes a new, amended note that supersedes the '
+                text:
+                    'Saving writes a new, amended note that supersedes the '
                     'original. The original stays in the chart, stays '
                     'readable, and stays in any copy you hand over. That is '
                     'deliberate: a record is evidence of what was known at '
@@ -166,7 +165,8 @@ class _VisitNoteSheetState extends State<VisitNoteSheet> {
             else
               const NoticeBox(
                 icon: Icons.lock_outline,
-                text: 'Once saved, a visit note cannot be edited or deleted. '
+                text:
+                    'Once saved, a visit note cannot be edited or deleted. '
                     'A correction is a new amended note that references this '
                     'one. Read it over before you save.',
               ),
@@ -212,7 +212,8 @@ class _VisitNoteSheetState extends State<VisitNoteSheet> {
               onChanged: (_) => setState(() {}),
               decoration: const InputDecoration(
                 labelText: 'Diagnosis / assessment',
-                helperText: 'Free text. This app has no code list and does not '
+                helperText:
+                    'Free text. This app has no code list and does not '
                     'map to ICD-10 or SNOMED.',
               ),
             ),

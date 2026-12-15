@@ -23,19 +23,12 @@ Future<Prescription?> openPrescriptionSheet(
     context: context,
     isScrollControlled: true,
     useSafeArea: true,
-    builder: (_) => PrescriptionSheet(
-      patientId: patientId,
-      amending: amending,
-    ),
+    builder: (_) => PrescriptionSheet(patientId: patientId, amending: amending),
   );
 }
 
 class PrescriptionSheet extends StatefulWidget {
-  const PrescriptionSheet({
-    required this.patientId,
-    this.amending,
-    super.key,
-  });
+  const PrescriptionSheet({required this.patientId, this.amending, super.key});
 
   final String patientId;
   final Prescription? amending;
@@ -118,8 +111,10 @@ class _PrescriptionSheetState extends State<PrescriptionSheet> {
     if (rx == null) {
       messenger.showSnackBar(
         const SnackBar(
-          content: Text('The chart would not accept that prescription. '
-              'Nothing was written.'),
+          content: Text(
+            'The chart would not accept that prescription. '
+            'Nothing was written.',
+          ),
         ),
       );
       return;
@@ -151,14 +146,16 @@ class _PrescriptionSheetState extends State<PrescriptionSheet> {
                 tone: NoticeTone.warn,
                 icon: Icons.history_edu_outlined,
                 title: 'The original prescription stays',
-                text: 'Saving writes a new, amended prescription that '
+                text:
+                    'Saving writes a new, amended prescription that '
                     'supersedes this one. Anyone the original was already '
                     'given to is holding the superseded version — tell them.',
               )
             else
               const NoticeBox(
                 icon: Icons.lock_outline,
-                text: 'Once saved, a prescription cannot be edited or '
+                text:
+                    'Once saved, a prescription cannot be edited or '
                     'deleted. A correction is a new amended prescription that '
                     'references this one.',
               ),
@@ -169,10 +166,7 @@ class _PrescriptionSheetState extends State<PrescriptionSheet> {
               label: Text('Visit date: ${fullDate(_encounterAt)}'),
             ),
             const SizedBox(height: 16),
-            Text(
-              'Medicines',
-              style: Theme.of(context).textTheme.titleMedium,
-            ),
+            Text('Medicines', style: Theme.of(context).textTheme.titleMedium),
             const SizedBox(height: 8),
             if (_drugs.isEmpty)
               Text(
@@ -340,7 +334,8 @@ class _DrugSheetState extends State<_DrugSheet> {
               decoration: const InputDecoration(
                 labelText: 'Medicine',
                 hintText: 'Amoxicillin',
-                helperText: 'No drug database: the name is stored as typed and '
+                helperText:
+                    'No drug database: the name is stored as typed and '
                     'is never corrected.',
               ),
             ),

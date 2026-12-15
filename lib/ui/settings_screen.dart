@@ -135,7 +135,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
               controller: _registration,
               decoration: const InputDecoration(
                 labelText: 'Medical council registration number',
-                helperText: 'Printed exactly as you type it. This app does not '
+                helperText:
+                    'Printed exactly as you type it. This app does not '
                     'know any council\'s format and does not check it — check '
                     'current requirements with your own council.',
               ),
@@ -154,7 +155,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
             const SizedBox(height: 8),
             NoticeBox(
               icon: Icons.phone_android_outlined,
-              text: 'One file on this device, under the key '
+              text:
+                  'One file on this device, under the key '
                   '"${ChartRepository.storageKey}". Nowhere else. No account, '
                   'no server, no sync, no analytics, and the app makes no '
                   'network calls of any kind.\n\n'
@@ -171,7 +173,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 tone: NoticeTone.warn,
                 icon: Icons.sd_card_alert_outlined,
                 title: 'This device is not storing anything',
-                text: 'Records entered in this session will be gone when the '
+                text:
+                    'Records entered in this session will be gone when the '
                     'app closes.',
               ),
             ],
@@ -186,7 +189,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
               tone: NoticeTone.warn,
               icon: Icons.cloud_off_outlined,
               title: 'Not connected and not certified',
-              text: 'This app records an ABHA number and ABHA address against '
+              text:
+                  'This app records an ABHA number and ABHA address against '
                   'a patient and prepares records you can hand over yourself. '
                   'It is not an ABDM-certified application and not a '
                   'registered Health Information Provider, so it cannot link '
@@ -203,7 +207,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
             const NoticeBox(
               icon: Icons.checklist_outlined,
               title: 'What real ABDM integration would need',
-              text: 'Registration with the National Health Authority as a '
+              text:
+                  'Registration with the National Health Authority as a '
                   'Health Information Provider, issued client credentials, '
                   'passing ABDM\'s own certification for the APIs in '
                   'question, a callback endpoint ABDM can reach, handling '

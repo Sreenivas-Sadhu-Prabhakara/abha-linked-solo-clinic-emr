@@ -47,9 +47,7 @@ class _HomeScreenState extends State<HomeScreen> {
             icon: const Icon(Icons.settings_outlined),
             tooltip: 'Settings',
             onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute<void>(
-                builder: (_) => const SettingsScreen(),
-              ),
+              MaterialPageRoute<void>(builder: (_) => const SettingsScreen()),
             ),
           ),
         ],
@@ -70,7 +68,8 @@ class _HomeScreenState extends State<HomeScreen> {
                 tone: NoticeTone.warn,
                 icon: Icons.sd_card_alert_outlined,
                 title: 'Nothing is being saved',
-                text: 'This device would not give the app any storage. You can '
+                text:
+                    'This device would not give the app any storage. You can '
                     'work in this session, but when the app closes the records '
                     'are gone. Do not use it for real patients until this is '
                     'fixed.',
@@ -164,7 +163,8 @@ class _AbdmBanner extends StatelessWidget {
       tone: NoticeTone.warn,
       icon: Icons.cloud_off_outlined,
       title: 'Not connected to ABDM',
-      text: 'This app records a patient\'s ABHA number and address locally and '
+      text:
+          'This app records a patient\'s ABHA number and address locally and '
           'prepares records you can hand over yourself. It is not an '
           'ABDM-certified application, it is not a registered Health '
           'Information Provider, and it cannot send or fetch anything over '
@@ -294,10 +294,7 @@ class _PatientTile extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 10),
       clipBehavior: Clip.antiAlias,
       child: ListTile(
-        contentPadding: const EdgeInsets.symmetric(
-          horizontal: 14,
-          vertical: 6,
-        ),
+        contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
         title: Text(
           patient.name,
           style: Theme.of(context).textTheme.titleMedium,

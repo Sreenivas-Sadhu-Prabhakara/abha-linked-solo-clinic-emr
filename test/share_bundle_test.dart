@@ -318,10 +318,7 @@ void main() {
     test('picking two versions of one chain does not duplicate it', () {
       final chart = buildChart();
       final text = ShareBundle(chart).bundleText(
-        const BundleSelection(
-          patientId: 'p1',
-          recordIds: <String>['v1', 'v2'],
-        ),
+        const BundleSelection(patientId: 'p1', recordIds: <String>['v1', 'v2']),
         preparedAt: preparedAt,
       );
       expect('Dengue fever'.allMatches(text), hasLength(1));

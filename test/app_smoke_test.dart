@@ -42,10 +42,7 @@ Future<void> registerPatient(
   await tester.pumpAndSettle();
 }
 
-Future<void> writeNote(
-  WidgetTester tester, {
-  required String diagnosis,
-}) async {
+Future<void> writeNote(WidgetTester tester, {required String diagnosis}) async {
   await tester.tap(find.widgetWithText(FilledButton, 'Visit note'));
   await tester.pumpAndSettle();
   await tester.enterText(
@@ -103,10 +100,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('New visit note'), findsOneWidget);
-    expect(
-      find.textContaining('cannot be edited or deleted'),
-      findsOneWidget,
-    );
+    expect(find.textContaining('cannot be edited or deleted'), findsOneWidget);
 
     // An empty note cannot be saved.
     final save = find.widgetWithText(FilledButton, 'Save to the chart');
@@ -251,10 +245,7 @@ void main() {
     await tester.tap(save);
     await tester.pumpAndSettle();
 
-    expect(
-      store.chart.patients.single.abha?.number?.digits,
-      '12345678901234',
-    );
+    expect(store.chart.patients.single.abha?.number?.digits, '12345678901234');
     expect(find.text('ABHA recorded — not verified'), findsOneWidget);
     expect(find.textContaining('12-3456-7890-1234'), findsOneWidget);
   });
@@ -276,7 +267,10 @@ void main() {
 
     expect(find.text('Nothing is sent from here'), findsOneWidget);
     expect(find.textContaining('not an ABDM transfer'), findsOneWidget);
-    expect(find.textContaining('no consent artefact is created'), findsOneWidget);
+    expect(
+      find.textContaining('no consent artefact is created'),
+      findsOneWidget,
+    );
     // No share-over-ABDM action exists anywhere on this screen.
     expect(find.textContaining('Share over ABDM'), findsNothing);
     expect(find.textContaining('Request consent'), findsNothing);
@@ -302,14 +296,8 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(find.text('Not connected and not certified'), findsOneWidget);
-    expect(
-      find.text('What real ABDM integration would need'),
-      findsOneWidget,
-    );
-    expect(
-      find.textContaining('Health Information Provider'),
-      findsWidgets,
-    );
+    expect(find.text('What real ABDM integration would need'), findsOneWidget);
+    expect(find.textContaining('Health Information Provider'), findsWidgets);
 
     await tester.scrollUntilVisible(
       find.text('What this app does not do'),
@@ -318,10 +306,7 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(find.text('What this app does not do'), findsOneWidget);
-    expect(
-      find.textContaining('No clinical decision support'),
-      findsOneWidget,
-    );
+    expect(find.textContaining('No clinical decision support'), findsOneWidget);
     expect(
       find.textContaining('Digital Personal Data Protection Act'),
       findsOneWidget,

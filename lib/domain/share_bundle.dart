@@ -85,9 +85,7 @@ class ShareBundle {
             : <ClinicalRecord>[chain.last],
       );
     }
-    chains.sort(
-      (a, b) => a.last.encounterAt.compareTo(b.last.encounterAt),
-    );
+    chains.sort((a, b) => a.last.encounterAt.compareTo(b.last.encounterAt));
     return chains;
   }
 
@@ -155,8 +153,10 @@ class ShareBundle {
     }
 
     out.writeln('-' * 60);
-    out.writeln('End of copy. ${chains.length} record'
-        '${chains.length == 1 ? '' : 's'} included.');
+    out.writeln(
+      'End of copy. ${chains.length} record'
+      '${chains.length == 1 ? '' : 's'} included.',
+    );
     return out.toString();
   }
 
@@ -172,8 +172,10 @@ class ShareBundle {
     if (link.address != null) {
       out.writeln('  ABHA address: ${link.address!.value}');
     }
-    out.writeln('  ABHA source: ${link.source.label}, '
-        '${fullDate(link.recordedAt)}');
+    out.writeln(
+      '  ABHA source: ${link.source.label}, '
+      '${fullDate(link.recordedAt)}',
+    );
     out.writeln('  ABHA status: NOT VERIFIED — ${AbhaLink.notVerifiedNotice}');
   }
 
@@ -257,15 +259,13 @@ class ShareBundle {
         'connected': false,
         'certified': false,
         'consentArtefact': null,
-        'note': 'This app is not a registered ABDM Health Information '
+        'note':
+            'This app is not a registered ABDM Health Information '
             'Provider and performed no ABDM exchange.',
       },
       'preparedAt': preparedAt.toIso8601String(),
       'clinic': chart.profile.toJson(),
-      'patient': <String, dynamic>{
-        ...patient.toJson(),
-        'abhaVerified': false,
-      },
+      'patient': <String, dynamic>{...patient.toJson(), 'abhaVerified': false},
       'records': <Map<String, dynamic>>[
         for (final chain in chains)
           for (final record in chain)

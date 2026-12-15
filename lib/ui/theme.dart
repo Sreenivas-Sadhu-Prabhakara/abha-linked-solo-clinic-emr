@@ -117,9 +117,8 @@ class AppTheme {
   }
 
   /// The warning colour, lightened for a dark background.
-  static Color flag(ColorScheme scheme) => scheme.brightness == Brightness.dark
-      ? const Color(0xFFF0A35A)
-      : flagInk;
+  static Color flag(ColorScheme scheme) =>
+      scheme.brightness == Brightness.dark ? const Color(0xFFF0A35A) : flagInk;
 
   /// The "this version stands" colour.
   static Color current(ColorScheme scheme) =>
@@ -173,9 +172,9 @@ class NoticeBox extends StatelessWidget {
                 if (title != null)
                   Text(
                     title!,
-                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                      color: ink,
-                    ),
+                    style: Theme.of(
+                      context,
+                    ).textTheme.titleMedium?.copyWith(color: ink),
                   ),
                 Text(text, style: Theme.of(context).textTheme.bodyMedium),
               ],

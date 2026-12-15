@@ -268,8 +268,7 @@ class Patient {
       phone: raw['phone'] is String ? raw['phone'] as String : '',
       address: raw['address'] is String ? raw['address'] as String : '',
       abha: AbhaLink.fromJson(raw['abha']),
-      registeredAt:
-          registeredAt ?? DateTime.fromMillisecondsSinceEpoch(0),
+      registeredAt: registeredAt ?? DateTime.fromMillisecondsSinceEpoch(0),
       notes: raw['notes'] is String ? raw['notes'] as String : '',
     );
   }

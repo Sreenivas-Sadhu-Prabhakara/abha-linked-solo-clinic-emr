@@ -26,7 +26,9 @@ class RecordScreen extends StatelessWidget {
     if (chain.isEmpty) {
       return Scaffold(
         appBar: AppBar(title: const Text('Record')),
-        body: const Center(child: Text('This record is no longer on the device.')),
+        body: const Center(
+          child: Text('This record is no longer on the device.'),
+        ),
       );
     }
 
@@ -40,10 +42,7 @@ class RecordScreen extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
           children: <Widget>[
             if (patient != null)
-              Text(
-                patient.name,
-                style: Theme.of(context).textTheme.titleLarge,
-              ),
+              Text(patient.name, style: Theme.of(context).textTheme.titleLarge),
             const SizedBox(height: 4),
             Text(
               chain.length == 1
@@ -64,7 +63,8 @@ class RecordScreen extends StatelessWidget {
             const SizedBox(height: 8),
             const NoticeBox(
               icon: Icons.lock_outline,
-              text: 'Records in this app cannot be edited or deleted. '
+              text:
+                  'Records in this app cannot be edited or deleted. '
                   '"Amend" writes a new version that supersedes the current '
                   'one; this page then shows both.',
             ),
@@ -143,22 +143,16 @@ class _VersionCard extends StatelessWidget {
                       ? 'Version 1 of 1'
                       : 'Version $version of $versionCount · '
                             '${isCurrent ? 'CURRENT' : 'SUPERSEDED'}',
-                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    color: ink,
-                  ),
+                  style: Theme.of(
+                    context,
+                  ).textTheme.titleMedium?.copyWith(color: ink),
                 ),
               ),
             ],
           ),
           const SizedBox(height: 8),
-          _Field(
-            label: 'Visit date',
-            value: fullDate(record.encounterAt),
-          ),
-          _Field(
-            label: 'Written',
-            value: stampLabel(record.recordedAt),
-          ),
+          _Field(label: 'Visit date', value: fullDate(record.encounterAt)),
+          _Field(label: 'Written', value: stampLabel(record.recordedAt)),
           if (record.authorName.trim().isNotEmpty)
             _Field(label: 'By', value: record.authorName.trim()),
           if (record.isAmendment) ...<Widget>[
@@ -167,7 +161,8 @@ class _VersionCard extends StatelessWidget {
               tone: NoticeTone.warn,
               icon: Icons.edit_note,
               title: 'Amendment',
-              text: 'Corrects the version above.\n'
+              text:
+                  'Corrects the version above.\n'
                   'Reason: ${record.amendmentReason}',
             ),
           ],
@@ -199,8 +194,7 @@ class _NoteBody extends StatelessWidget {
           _Field(label: 'Findings', value: note.findings),
         if (note.diagnosis.isNotEmpty)
           _Field(label: 'Diagnosis', value: note.diagnosis),
-        if (note.advice.isNotEmpty)
-          _Field(label: 'Advice', value: note.advice),
+        if (note.advice.isNotEmpty) _Field(label: 'Advice', value: note.advice),
         if (note.followUp.isNotEmpty)
           _Field(label: 'Follow-up', value: note.followUp),
       ],
@@ -234,7 +228,8 @@ class _RxBody extends StatelessWidget {
             tone: NoticeTone.warn,
             icon: Icons.report_outlined,
             title: 'This prescription is incomplete',
-            text: '${rx.unreadableDrugLines} medicine line'
+            text:
+                '${rx.unreadableDrugLines} medicine line'
                 '${rx.unreadableDrugLines == 1 ? '' : 's'} in the stored '
                 'record could not be read back and '
                 '${rx.unreadableDrugLines == 1 ? 'is' : 'are'} not shown. Do '
@@ -265,16 +260,13 @@ class _Field extends StatelessWidget {
             width: 90,
             child: Text(
               label,
-              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                color: scheme.onSurfaceVariant,
-              ),
+              style: Theme.of(
+                context,
+              ).textTheme.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
             ),
           ),
           Expanded(
-            child: Text(
-              value,
-              style: Theme.of(context).textTheme.bodyLarge,
-            ),
+            child: Text(value, style: Theme.of(context).textTheme.bodyLarge),
           ),
         ],
       ),

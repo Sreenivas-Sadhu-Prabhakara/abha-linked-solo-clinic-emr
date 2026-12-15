@@ -135,11 +135,7 @@ class PrescribedDrug {
 
   /// One line, the way it is written on a paper prescription.
   String get asLine {
-    final head = <String>[
-      drug,
-      if (form.isNotEmpty) form,
-      strength,
-    ].join(' ');
+    final head = <String>[drug, if (form.isNotEmpty) form, strength].join(' ');
     final tail = <String>[
       dose,
       frequency,

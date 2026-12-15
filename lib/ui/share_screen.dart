@@ -40,7 +40,9 @@ class _ShareScreenState extends State<ShareScreen> {
     if (patient == null) {
       return Scaffold(
         appBar: AppBar(title: const Text('Prepare a copy')),
-        body: const Center(child: Text('This chart is no longer on the device.')),
+        body: const Center(
+          child: Text('This chart is no longer on the device.'),
+        ),
       );
     }
 
@@ -78,7 +80,8 @@ class _ShareScreenState extends State<ShareScreen> {
               tone: NoticeTone.warn,
               icon: Icons.cloud_off_outlined,
               title: 'Nothing is sent from here',
-              text: 'This builds text you can copy, print or read out. It is '
+              text:
+                  'This builds text you can copy, print or read out. It is '
                   'not an ABDM transfer, there is no consent request, and no '
                   'consent artefact is created. If the patient is handing '
                   'these records to another doctor, you are the one handing '
@@ -105,9 +108,7 @@ class _ShareScreenState extends State<ShareScreen> {
                   '${v.record.kind.label} · '
                   '${fullDate(v.record.encounterAt)}',
                 ),
-                subtitle: Text(
-                  '${v.record.summary}\n${v.versionLabel}',
-                ),
+                subtitle: Text('${v.record.summary}\n${v.versionLabel}'),
                 isThreeLine: true,
               ),
             ),
@@ -233,8 +234,10 @@ class _DisclosureFormState extends State<_DisclosureForm> {
     setState(() => _patientTold = false);
     messenger.showSnackBar(
       const SnackBar(
-        content: Text('Written in this clinic\'s register. Still nothing '
-            'sent.'),
+        content: Text(
+          'Written in this clinic\'s register. Still nothing '
+          'sent.',
+        ),
       ),
     );
   }

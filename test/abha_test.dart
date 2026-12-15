@@ -78,7 +78,10 @@ void main() {
     });
 
     test('case and spacing are normalised away', () {
-      expect(AbhaAddress.parse('  SomeOne@ABDM '), AbhaAddress.parse('someone@abdm'));
+      expect(
+        AbhaAddress.parse('  SomeOne@ABDM '),
+        AbhaAddress.parse('someone@abdm'),
+      );
     });
 
     test('any well-formed suffix is accepted', () {
@@ -108,10 +111,7 @@ void main() {
         AbhaProblem.addressNoSeparator,
         AbhaAddress.problemWith('someone'),
       );
-      expect(
-        AbhaProblem.addressNoSeparator,
-        AbhaAddress.problemWith('a@b@c'),
-      );
+      expect(AbhaProblem.addressNoSeparator, AbhaAddress.problemWith('a@b@c'));
     });
 
     test('a suffix with a space is rejected', () {

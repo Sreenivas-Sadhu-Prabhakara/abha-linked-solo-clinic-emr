@@ -272,9 +272,9 @@ class AbhaLink {
       address: parsedAddress,
       source: AbhaSource.fromCode(raw['source'] as String?),
       recordedAt:
-          DateTime.tryParse(raw['recordedAt'] is String
-              ? raw['recordedAt'] as String
-              : '') ??
+          DateTime.tryParse(
+            raw['recordedAt'] is String ? raw['recordedAt'] as String : '',
+          ) ??
           DateTime.fromMillisecondsSinceEpoch(0),
     );
   }

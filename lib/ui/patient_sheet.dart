@@ -52,9 +52,7 @@ class _PatientSheetState extends State<PatientSheet> {
     _sex = p?.sex ?? Sex.preferNot;
     _exactDob = p?.age.isExact ?? false;
     _dateOfBirth = p?.age.dateOfBirth;
-    _years = TextEditingController(
-      text: p?.age.statedYears?.toString() ?? '',
-    );
+    _years = TextEditingController(text: p?.age.statedYears?.toString() ?? '');
   }
 
   @override
@@ -224,7 +222,8 @@ class _PatientSheetState extends State<PatientSheet> {
               keyboardType: TextInputType.phone,
               decoration: const InputDecoration(
                 labelText: 'Phone (optional)',
-                helperText: 'Kept on this device. The app never dials or '
+                helperText:
+                    'Kept on this device. The app never dials or '
                     'messages.',
               ),
             ),
@@ -244,7 +243,8 @@ class _PatientSheetState extends State<PatientSheet> {
               textCapitalization: TextCapitalization.sentences,
               decoration: const InputDecoration(
                 labelText: 'Administrative note (optional)',
-                helperText: 'Not a clinical finding — those go in a visit '
+                helperText:
+                    'Not a clinical finding — those go in a visit '
                     'note.',
               ),
             ),

@@ -60,5 +60,4 @@ String stampLabel(DateTime when) => '${fullDate(when)}, ${clockTime(when)}';
 
 /// Midnight at the start of [when]'s day, for comparing a stated visit date
 /// against today without the clock time getting in the way.
-DateTime startOfDay(DateTime when) =>
-    DateTime(when.year, when.month, when.day);
+DateTime startOfDay(DateTime when) => DateTime(when.year, when.month, when.day);

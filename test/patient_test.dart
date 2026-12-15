@@ -32,16 +32,12 @@ void main() {
 
     test('round-trips through storage, keeping which kind it is', () {
       final exact = Age.fromDateOfBirth(DateTime(1984, 6, 15));
-      final backExact = Age.fromJson(
-        jsonDecode(jsonEncode(exact.toJson())),
-      );
+      final backExact = Age.fromJson(jsonDecode(jsonEncode(exact.toJson())));
       expect(backExact.isExact, isTrue);
       expect(backExact.dateOfBirth, DateTime(1984, 6, 15));
 
       final stated = Age.stated(40, on: DateTime(2023, 3, 1));
-      final backStated = Age.fromJson(
-        jsonDecode(jsonEncode(stated.toJson())),
-      );
+      final backStated = Age.fromJson(jsonDecode(jsonEncode(stated.toJson())));
       expect(backStated.isExact, isFalse);
       expect(backStated.statedYears, 40);
       expect(backStated.statedOn, DateTime(2023, 3, 1));
@@ -64,12 +60,15 @@ void main() {
       registeredAt: DateTime(2026, 1, 1),
     );
 
-    test('a blank name is refused — an unfindable record is worse than none', () {
-      expect(
-        () => Patient(id: 'p1', name: '   ', registeredAt: DateTime(2026)),
-        throwsArgumentError,
-      );
-    });
+    test(
+      'a blank name is refused — an unfindable record is worse than none',
+      () {
+        expect(
+          () => Patient(id: 'p1', name: '   ', registeredAt: DateTime(2026)),
+          throwsArgumentError,
+        );
+      },
+    );
 
     test('demographics can be corrected in place', () {
       final fixed = make(name: 'Lakshmi Dvi').copyWith(name: 'Lakshmi Devi');

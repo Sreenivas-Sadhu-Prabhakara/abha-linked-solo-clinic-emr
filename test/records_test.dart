@@ -46,17 +46,11 @@ void main() {
     });
 
     test('an amendment must carry a reason', () {
-      expect(
-        () => note(id: 'v2', amends: 'v1'),
-        throwsArgumentError,
-      );
+      expect(() => note(id: 'v2', amends: 'v1'), throwsArgumentError);
     });
 
     test('a reason without an amendment is refused', () {
-      expect(
-        () => note(id: 'v2', reason: 'typo'),
-        throwsArgumentError,
-      );
+      expect(() => note(id: 'v2', reason: 'typo'), throwsArgumentError);
     });
   });
 
@@ -216,10 +210,7 @@ void main() {
         ),
         patientExists: anyPatient,
       );
-      expect(
-        longer.chainOf('v1').map((r) => r.id),
-        <String>['v1', 'v2', 'v3'],
-      );
+      expect(longer.chainOf('v1').map((r) => r.id), <String>['v1', 'v2', 'v3']);
       expect(longer.versionOf('v2')!.version, 2);
       expect(longer.versionOf('v2')!.isCurrent, isFalse);
       expect(longer.versionOf('v3')!.versionCount, 3);
@@ -260,10 +251,7 @@ void main() {
         reason: 'wrong chart',
         recordedAt: DateTime(2026, 5, 7),
       );
-      expect(
-        crossed.patientId,
-        isNot(log.byId('v2')!.patientId),
-      );
+      expect(crossed.patientId, isNot(log.byId('v2')!.patientId));
       expect(
         log.refusalFor(crossed, patientExists: anyPatient),
         RecordRefusal.amendsOtherPatient,
@@ -366,10 +354,7 @@ void main() {
       ]);
       expect(back.log.length, 2);
       expect(back.log.byId('v2')!.amends, 'v1');
-      expect(
-        back.log.byId('v2')!.amendmentReason,
-        contains('not recorded'),
-      );
+      expect(back.log.byId('v2')!.amendmentReason, contains('not recorded'));
     });
 
     test('a cycle in the stored links does not hang the chain walk', () {
@@ -425,10 +410,11 @@ void main() {
             ),
             patientExists: anyPatient,
           );
-      expect(
-        log.currentFor('p1').map((v) => v.record.id),
-        <String>['v3', 'v2', 'v1'],
-      );
+      expect(log.currentFor('p1').map((v) => v.record.id), <String>[
+        'v3',
+        'v2',
+        'v1',
+      ]);
     });
 
     test('can be filtered to one kind', () {

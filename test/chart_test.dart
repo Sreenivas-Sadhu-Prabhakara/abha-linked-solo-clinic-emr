@@ -43,10 +43,7 @@ void main() {
 
   group('records and patients together', () {
     test('a record for an unknown patient is refused', () {
-      expect(
-        () => Chart.empty.withRecord(note('v1', 'p1')),
-        throwsStateError,
-      );
+      expect(() => Chart.empty.withRecord(note('v1', 'p1')), throwsStateError);
       expect(
         Chart.empty.refusalFor(note('v1', 'p1')),
         RecordRefusal.unknownPatient,
@@ -163,10 +160,7 @@ void main() {
           ),
         );
       }
-      expect(
-        chart.disclosuresFor('p1').map((d) => d.id),
-        <String>['d2', 'd1'],
-      );
+      expect(chart.disclosuresFor('p1').map((d) => d.id), <String>['d2', 'd1']);
       expect(chart.disclosuresFor('p2'), isEmpty);
     });
 
@@ -288,10 +282,7 @@ void main() {
     });
 
     test('the stored file states that ABDM is not connected', () {
-      expect(
-        Chart.empty.toJson()['abdm'],
-        contains('not connected'),
-      );
+      expect(Chart.empty.toJson()['abdm'], contains('not connected'));
       expect(Chart.empty.toJson()['version'], Chart.formatVersion);
     });
 

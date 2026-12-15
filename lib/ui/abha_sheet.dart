@@ -18,10 +18,7 @@ import 'theme.dart';
 ///
 /// So the sheet never says "verified", offers no "verify" button, and shows
 /// the same caveat the chart and every export show.
-Future<void> openAbhaSheet(
-  BuildContext context, {
-  required Patient patient,
-}) {
+Future<void> openAbhaSheet(BuildContext context, {required Patient patient}) {
   return showModalBottomSheet<void>(
     context: context,
     isScrollControlled: true,
@@ -63,9 +60,8 @@ class _AbhaSheetState extends State<AbhaSheet> {
     super.dispose();
   }
 
-  AbhaProblem? get _numberProblem => _number.text.trim().isEmpty
-      ? null
-      : AbhaNumber.problemWith(_number.text);
+  AbhaProblem? get _numberProblem =>
+      _number.text.trim().isEmpty ? null : AbhaNumber.problemWith(_number.text);
 
   AbhaProblem? get _addressProblem => _address.text.trim().isEmpty
       ? null
@@ -138,7 +134,8 @@ class _AbhaSheetState extends State<AbhaSheet> {
               tone: NoticeTone.warn,
               icon: Icons.verified_outlined,
               title: 'Recorded, not verified',
-              text: 'This app checks that the number is 14 digits and that the '
+              text:
+                  'This app checks that the number is 14 digits and that the '
                   'address looks like name@suffix. It applies no checksum and '
                   'it cannot ask ABDM whether the number exists or belongs to '
                   'this patient. Check the card yourself.',
@@ -205,9 +202,7 @@ class _AbhaSheetState extends State<AbhaSheet> {
                   controller: _scanned,
                   maxLines: 3,
                   autocorrect: false,
-                  decoration: const InputDecoration(
-                    labelText: 'Scanned text',
-                  ),
+                  decoration: const InputDecoration(labelText: 'Scanned text'),
                 ),
                 const SizedBox(height: 8),
                 OutlinedButton.icon(
@@ -224,7 +219,8 @@ class _AbhaSheetState extends State<AbhaSheet> {
                 tone: NoticeTone.warn,
                 icon: Icons.people_alt_outlined,
                 title: 'That ABHA number is already on another chart',
-                text: '$_clash already has this ABHA number. Two charts on one '
+                text:
+                    '$_clash already has this ABHA number. Two charts on one '
                     'ABHA number usually means the same person was registered '
                     'twice, which splits their history. Nothing was changed. '
                     'Check which chart is the right one first.',
