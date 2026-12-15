@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>Offline patient record book for a single-doctor clinic · Open MSME</title>
+<meta name="description" content="Free offline Android and iOS record book for a solo clinic in India: demographics, append-only visit notes and prescriptions, and the patient's ABHA number recorded locally. Not connected to ABDM and not ABDM-certified. All data stays on the device.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Offline patient record book for a single-doctor clinic">
+<meta property="og:description" content="Append-only visit notes and prescriptions on a phone or tablet, with the patient's ABHA number recorded locally. Offline, no account, not connected to ABDM.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<script src="assets/theme-init.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <span class="dot"></span>
+      <b>Open MSME</b>
+      <span class="tag">solo clinic EMR</span>
+    </a>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" data-themer type="button">Theme</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Healthcare &middot; India</div>
+      <h1>Offline patient record book for a single-doctor clinic</h1>
+      <p class="lede">A phone or tablet record book for a clinic where the doctor is also the receptionist and the records clerk. Demographics, visit notes and prescriptions that <strong>cannot be edited after they are written</strong>, with the patient&rsquo;s ABHA number recorded against their chart. Everything stays on the device.</p>
+      <div class="who">
+        <span class="pill">Single-doctor clinics</span>
+        <span class="pill reg">On-device only</span>
+        <span class="pill reg">Append-only records</span>
+        <span class="pill reg">Not connected to ABDM</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="card">
+
+      <div class="note">
+        <p><strong>Read this before anything else: this app is not connected to ABDM and is not ABDM-certified.</strong> It <em>records</em> a patient&rsquo;s ABHA number and ABHA address locally and <em>prepares</em> records in a form you can hand over yourself. It is <strong>not</strong> a registered Health Information Provider, and it <strong>cannot</strong> link an ABHA account, request or honour a consent artefact, or exchange anything over the Ayushman Bharat Digital Mission.</p>
+        <p>There is deliberately <strong>no consent screen</strong> in this app. A screen that looks like an ABDM consent approval but approves nothing is worse than no screen at all: a doctor could believe a share had happened. Nothing leaves the device unless a person copies it out.</p>
+        <p>An ABHA number entered here has had its <strong>shape</strong> checked &mdash; 14 digits &mdash; and nothing else. <strong>No checksum is implemented</strong>, and nothing in this app is ever reported as &ldquo;verified&rdquo;. See <a href="#checksum">why</a>, and <a href="#abdm">what real ABDM integration would need</a>.</p>
+      </div>
+
+      <div class="prose">
+        <h2>What it does</h2>
+        <p>It keeps the casebook a small clinic already keeps &mdash; who the patient is, what was found, what was prescribed &mdash; on the phone or tablet the doctor already carries, and it keeps it the way a bound paper casebook keeps it: <strong>nothing written in it is ever rubbed out</strong>.</p>
+        <p>A visit note or a prescription, once saved, cannot be edited and cannot be deleted. A correction is a <strong>new amended record</strong> that names the one it supersedes and the reason for the change. Both versions stay in the chart, both are shown on the same screen, and the original keeps the time it was written. That is not pedantry: if a record said &ldquo;no drug allergy&rdquo; on Tuesday and a reaction happened on Wednesday, what matters in any review is what the record said <em>on Tuesday</em>.</p>
+        <p>Prescriptions get the strictest handling in the app. The four fields a pharmacist actually dispenses on &mdash; the <strong>drug</strong>, its <strong>strength</strong>, the <strong>dose</strong> and the <strong>duration</strong> &mdash; are all required, and they are stored as text, exactly as typed. <code>0.5 mg</code> is kept as the characters <code>0.5 mg</code> and never converted to a number, because nothing here has any reason to do arithmetic on a dose and a rounding step in a prescription is a patient harmed.</p>
+        <p>The ABHA number is recorded with <em>how it was obtained</em>: typed from the patient&rsquo;s card, read from a scan, or read out by the patient. None of those means checked against ABDM, and the chart says so wherever the number appears. Recording a number that is already on another chart is refused outright &mdash; two charts on one ABHA number almost always means one patient registered twice, and a history split across two charts is a real clinical danger.</p>
+
+        <h2>Who it&rsquo;s for</h2>
+        <p>A solo doctor running a small clinic in India, who is also the receptionist, the records clerk and the IT department. Full EMRs are desktop-bound and priced per seat; a paper casebook is fast at the moment of the consultation but cannot be searched and cannot be copied for a referral. This sits between the two: one doctor, one device, no network, no subscription, no sign-up.</p>
+
+        <h2>How it works</h2>
+        <ol class="steps">
+          <li>Register the patient: name, sex, age, phone. Age is either an exact date of birth or <em>&ldquo;about 40, stated today&rdquo;</em> &mdash; shown as <code>~40 y</code>, so a stated age is never mistaken for a date of birth and never ends up driving a dose.</li>
+          <li>Record the ABHA number from the card if the patient has one, or skip it &mdash; the chart works perfectly well without one, and you can add it on any later visit.</li>
+          <li>Write the visit note. The app tells you, before you save, that it cannot be edited afterwards.</li>
+          <li>Write the prescription, one medicine at a time. A line with no dose or no duration cannot be added.</li>
+          <li>If something needs correcting, open the record and press <strong>Amend</strong>. Give the reason. The old version stays, visibly marked <em>superseded</em>, next to the new one marked <em>current</em>.</li>
+          <li>For a referral, pick the records and the app writes a letter &mdash; or structured data &mdash; with every amendment visible and the &ldquo;not an ABDM transfer&rdquo; notice on its face. It goes to the clipboard; you hand it over.</li>
+          <li>Afterwards, note in the clinic&rsquo;s own register who received the copy, how and why. Your notebook, written by you, about something you did.</li>
+        </ol>
+
+        <h2 id="abdm">ABDM and ABHA, precisely</h2>
+        <p>ABHA (Ayushman Bharat Health Account) is the health identity issued under the Ayushman Bharat Digital Mission, run by India&rsquo;s National Health Authority. A patient has a 14-digit <strong>ABHA number</strong>, usually written <code>12-3456-7890-1234</code>, and often an <strong>ABHA address</strong> shaped like <code>name@suffix</code>.</p>
+        <p>This app checks the shape of both, groups and masks the number for display, finds a patient by it in search, and keeps it with the date and the manner in which the clinic wrote it down. That is the whole of it.</p>
+        <p><strong>What real ABDM participation would additionally require</strong> &mdash; not configuration, a different system:</p>
+        <ul>
+          <li>registration with the National Health Authority as a <strong>Health Information Provider</strong> (and a Health Information User, to receive), with issued client credentials;</li>
+          <li>passing ABDM&rsquo;s own certification and sandbox process for the APIs concerned;</li>
+          <li>a <strong>server</strong> with an endpoint ABDM can reach for callbacks &mdash; which an app with no network code does not have and could not have while staying offline-first;</li>
+          <li>handling <strong>consent artefacts</strong> issued by a Consent Manager: requesting, receiving, validating, honouring their scope and expiry, and refusing anything outside them;</li>
+          <li>a data format ABDM accepts, which this app&rsquo;s export is not.</li>
+        </ul>
+        <p>Check the current requirements with the National Health Authority; they change.</p>
+
+        <h2 id="checksum">Why there is no ABHA checksum</h2>
+        <p>ABHA numbers are widely said to carry a check digit. This project could not attribute the exact algorithm <em>and its digit ordering</em> to a published specification, so it implements none. A guessed checksum would reject numbers that are real &mdash; which in a clinic means refusing to record a patient standing in front of you, strictly worse than accepting a typo. The code says this, the entry screen says this, and every copy the app produces says this. A number that passes here is <strong>well-formed</strong>, never <strong>valid</strong>.</p>
+
+        <h2>Build &amp; run</h2>
+        <p>Flutter 3.44 or newer. Connect a phone or tablet, or start an emulator, and run:</p>
+<pre><code>git clone https://github.com/sreenivas-sadhu-prabhakara/abha-linked-solo-clinic-emr.git
+cd abha-linked-solo-clinic-emr
+
+flutter pub get
+flutter run                 # on a connected phone or tablet
+
+flutter test                # every record rule, without a device
+flutter analyze
+dart format --output=none --set-exit-if-changed .
+
+flutter build apk --release # Android
+flutter build ios --release # iOS, on a Mac with Xcode</code></pre>
+        <p>The app asks for no permissions at all. It has no internet permission, no camera permission and no messaging permission, because it does none of those things.</p>
+
+        <h2>What it stores, and who can read it</h2>
+        <p>One file on the device, holding the patients, their records and the disclosure register. That is all there is. No account, no server, no sync, no analytics, and no network calls of any kind &mdash; there is a test that fails the build if an HTTP client, a socket, a share plugin or a downloaded web font ever appears in the source.</p>
+        <p><strong>Who can read that file:</strong> this app; anyone who can unlock the device; and anyone with physical access and developer tools, such as a device backup or a rooted phone. <strong>Who cannot:</strong> other installed apps, because both Android and iOS keep this storage private to the app &mdash; and nobody over a network, because there is no network.</p>
+        <p><strong>The file is not encrypted by this app.</strong> What protects it is your device&rsquo;s lock screen and the device&rsquo;s own encryption. Set a strong screen lock, and do not keep patient records on a shared or unlocked device. Adding app-level encryption without a real key-management story would add a comforting label and no actual security, so this app does not pretend to it &mdash; it is listed as a known gap instead.</p>
+        <p>Because the records are only on the device, copy them out now and then. If the device is lost, wiped or reset, they go with it.</p>
+      </div>
+
+      <h2>Features</h2>
+      <div class="featgrid">
+        <div class="feat">
+          <h3>Append-only by design</h3>
+          <p>No edit, no delete, anywhere. A source-level test fails the build if a removal path is ever added to the record model.</p>
+        </div>
+        <div class="feat">
+          <h3>Amendments, not rewrites</h3>
+          <p>A correction names the record it supersedes and the reason. Both versions stay, both are shown, and the original keeps the time it was written.</p>
+        </div>
+        <div class="feat">
+          <h3>Nothing back-dated</h3>
+          <p>Every record carries two times: when the patient was seen, and when it was typed. The second comes from the clock and no screen can set it.</p>
+        </div>
+        <div class="feat">
+          <h3>Prescriptions that survive storage</h3>
+          <p>Drug, strength, dose and duration are required and stored as exact text, never as a number, and a test proves they round-trip character for character.</p>
+        </div>
+        <div class="feat">
+          <h3>An incomplete prescription says so</h3>
+          <p>If a stored medicine line will not read back, it is counted and the record is flagged, on screen and in any copy. A silently shortened prescription is the one failure a pharmacist cannot catch.</p>
+        </div>
+        <div class="feat">
+          <h3>ABHA recorded with its provenance</h3>
+          <p>The number, the address, and how the clinic obtained it. Never &ldquo;verified&rdquo;. The same number cannot be put on two charts.</p>
+        </div>
+        <div class="feat">
+          <h3>Age as the clinic knows it</h3>
+          <p>An exact date of birth, or a stated age with the date it was stated, shown with a <code>~</code>. No invented 1 January.</p>
+        </div>
+        <div class="feat">
+          <h3>A copy you hand over</h3>
+          <p>A readable letter or structured data, with every amendment visible and the provenance notice on its face. To the clipboard &mdash; the app sends nothing.</p>
+        </div>
+        <div class="feat">
+          <h3>Works with no signal</h3>
+          <p>Offline from top to bottom. No account to create, no font to download, nothing to wait for, nothing to pay for.</p>
+        </div>
+      </div>
+
+      <div class="note">
+        <p><strong>What this app does not do.</strong> <strong>No ABDM connection, no consent flow, no ABHA verification and no checksum</strong> &mdash; see above. If you need to exchange records over ABDM, this is not that product and cannot be configured into it.</p>
+        <p><strong>No editing or deleting a clinical record</strong>, ever. That is the point of it. The only erasure is deleting the entire chart from settings, which you confirm and which is visibly all-or-nothing. If your workflow needs records to be quietly corrected, do not use this.</p>
+        <p><strong>No backup and no sync.</strong> The chart lives on one device. It cannot be opened on a second device, two people cannot use it at once, and there is no automatic backup &mdash; if the device is lost, wiped or reset, the records go with it. Copying records out manually is the only backup, and you have to remember to do it. <strong>No encryption at rest</strong> by the app itself.</p>
+        <p><strong>No clinical decision support of any kind.</strong> No drug database, no dose checking, no interaction, allergy or duplicate-therapy warnings, and no code lists &mdash; no ICD-10, no SNOMED, no FHIR. Diagnosis is free text. What you type is what is stored, and the app will not warn you about any of it.</p>
+        <p><strong>No camera or scanner of its own.</strong> Use your phone&rsquo;s own QR scanner and paste the text; the app picks out a 14-digit number and a <code>name@suffix</code> address for you to check. It does not decode any official ABHA QR payload format.</p>
+        <p><strong>No billing, appointments, labs, imaging, stock, second user or roles.</strong> One doctor, one device.</p>
+        <p><strong>No legal advice.</strong> The Digital Personal Data Protection Act, 2023 is real and applies to a clinic handling patients&rsquo; personal data. This app does not tell you what it requires of you, quotes no section numbers, no penalties and no prescribed consent-notice wording, generates no consent notice, and is not a compliance certificate. Take your own advice. Likewise, a medical council registration number is printed exactly as you type it &mdash; the app does not know any council&rsquo;s format and does not check it, so check current requirements with your own council.</p>
+        <p>It is a record book, <strong>not a medical device</strong> and not a substitute for the doctor&rsquo;s own judgement. The records are only as good as what is typed into them.</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · open-source tool for MSMEs in India &amp; the Philippines · MIT</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+</body>
+</html>

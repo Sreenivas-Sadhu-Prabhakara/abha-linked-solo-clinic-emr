@@ -1,0 +1,26 @@
+name: clinicbook
+description: "Offline-first EMR for a single-doctor clinic: demographics, append-only visit notes and prescriptions, with the patient's ABHA number recorded locally. Not connected to ABDM."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.12.1
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # The only runtime dependency. See the README for why it is here and what it
+  # does NOT give you (it is not an encrypted store).
+  shared_preferences: ^2.5.6
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  # No custom fonts and no font downloads: the app uses the platform's own
+  # typeface, so it starts and renders with the network switched off.
