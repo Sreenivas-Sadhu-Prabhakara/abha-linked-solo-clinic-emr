@@ -311,6 +311,9 @@ void main() {
       find.textContaining('Digital Personal Data Protection Act'),
       findsOneWidget,
     );
+    // Until the DPDP main duties start, the law in force must be named too.
+    expect(find.textContaining('section 43A'), findsOneWidget);
+    expect(find.textContaining('13 May 2027'), findsOneWidget);
   });
 
   testWidgets('a device that cannot store anything says so', (tester) async {

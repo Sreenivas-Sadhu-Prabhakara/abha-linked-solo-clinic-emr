@@ -64,7 +64,7 @@ or tablet, one doctor, no network, no subscription.
 | **ABHA number** (Ayushman Bharat Health Account, issued under ABDM by the National Health Authority) | Records it, checks it is 14 digits, displays it grouped `12-3456-7890-1234`, masks it to the last four digits, matches it in search, and refuses to put the same number on two charts | **No checksum.** No verification. No lookup. Never reports it as valid or verified |
 | **ABHA address** (`name@suffix`) | Records it and checks the shape: a username of letters, digits, dot, dash and underscore starting and ending alphanumeric, then `@`, then a well-formed suffix | Does not restrict the suffix to a fixed list — the National Health Authority decides which exist and it changes. Does not verify the address exists |
 | **ABDM** (Ayushman Bharat Digital Mission) | Names it, states plainly that this app is not connected to it and not certified, and lists what real participation requires | **No ABDM connection of any kind.** No consent artefacts, no HIP/HIU role, no gateway calls, no mock consent screen |
-| **Digital Personal Data Protection Act, 2023** | Keeps records on the device only, names exactly who can read the local store, keeps the clinic's own register of who a copy was given to, and records "patient told" as a three-state fact where *not recorded* is one of the states | Quotes no section numbers, no penalties and no prescribed consent-notice wording, and generates no consent notice. It is **not** legal advice and **not** a compliance certificate — take your own advice |
+| **Section 43A, Information Technology Act, 2000** and the 2011 sensitive personal data rules (in force now); **Digital Personal Data Protection Act, 2023** with the DPDP Rules, 2025 (main duties from 13 May 2027 — [PIB backgrounder](https://pib.gov.in/PressReleasePage.aspx?PRID=2190655), checked 22 Dec 2026) | Keeps records on the device only, names exactly who can read the local store, keeps the clinic's own register of who a copy was given to, and records "patient told" as a three-state fact where *not recorded* is one of the states | Quotes no other section numbers, no penalties and no prescribed consent-notice wording, and generates no consent notice. It is **not** legal advice and **not** a compliance certificate — take your own advice |
 | **Medical council registration number** | Prints it on records and copies exactly as the doctor types it | Does not know any council's number format and does not check it. **Check current requirements with your own council** |
 
 Nothing else is claimed. There is no ICD-10 or SNOMED coding, no FHIR, no NDHM/ABDM data
@@ -234,9 +234,8 @@ the app uses the platform's own typeface, so it renders with the network off. Th
   not decode any official ABHA QR payload format.
 - **No billing, appointments, labs, imaging, stock, referral letters by post, SMS, second
   user or roles.** One doctor, one device.
-- **No legal advice.** The Digital Personal Data Protection Act, 2023 is real and applies to
-  a clinic handling patients' personal data. This app does not tell you what it requires of
-  you, quotes no sections, and is not a compliance certificate.
+- **No legal advice.** The main duties of the Digital Personal Data Protection Act, 2023 (notice, consent, security, breach reporting, patients' rights) start 18 months after the DPDP Rules, 2025 were published, given as 13 May 2027; until then section 43A of the Information Technology Act, 2000 and the 2011 rules on sensitive personal data, which cover medical records, are the law that applies. This app does not tell you what either requires of
+  you, quotes no other sections, and is not a compliance certificate.
 - **English-only interface.**
 - **Not a medical device** and not a substitute for the doctor's own judgement. The records
   are only as good as what is typed into them.

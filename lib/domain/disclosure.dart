@@ -11,10 +11,10 @@
 /// afterwards that they did it. That is the whole function — a line the
 /// **doctor writes about something the doctor did**, after the fact.
 ///
-/// Why it is worth having: under the Digital Personal Data Protection Act,
-/// 2023, a clinic handling patients' personal data is accountable for what it
-/// does with it, and "who did we give this to" is the first question in any
-/// complaint. A clinic that can answer it from its own notebook is in a better
+/// Why it is worth having: a clinic handling patients' personal data is
+/// accountable for what it does with it (which law, and from when, is
+/// [privacyLawNote]), and "who did we give this to" is the first question in
+/// any complaint. A clinic that can answer it from its own notebook is in a better
 /// position than one that cannot. This app does not advise on what that
 /// accountability requires in detail — see the README.
 ///
@@ -23,6 +23,22 @@
 ///
 /// Pure Dart: nothing in `lib/domain/` imports Flutter.
 library;
+
+/// The one place the app says which privacy law is in force. Source: DPDP
+/// Rules, 2025 (G.S.R. 846(E), published November 2025): rules 3, 5 to 16, 22
+/// and 23 start 18 months after publication, given as 13 May 2027 (some firms
+/// say 14 May). PIB backgrounder https://pib.gov.in/PressReleasePage.aspx?PRID=2190655 .
+/// Checked 22 December 2026 (Open MSME law audit, rule c-dpdp-phased).
+const String dpdpMainDutiesStart = '13 May 2027';
+
+/// Shown on the share and settings screens.
+const String privacyLawNote =
+    'The main duties of the Digital Personal Data Protection Act, 2023 '
+    '(notice, consent, security, breach reporting, patients\' rights) start '
+    '18 months after the DPDP Rules, 2025 were published, given as '
+    '$dpdpMainDutiesStart. Until then section 43A of the Information '
+    'Technology Act, 2000 and the 2011 rules on sensitive personal data, '
+    'which cover medical records, are the law that applies.';
 
 /// How the copy left the clinic. Every one of these is something a person did
 /// by hand; none is an action this app performs.

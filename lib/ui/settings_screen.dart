@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../data/chart_repository.dart';
 import '../domain/chart.dart';
+import '../domain/disclosure.dart';
 import 'app_scope.dart';
 import 'theme.dart';
 
@@ -239,11 +240,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   'lists (ICD-10, SNOMED). What you type is what is stored.',
               'No billing, no appointments, no labs, no imaging, no stock, no '
                   'second user and no roles — one doctor, one device.',
-              'No legal advice. The Digital Personal Data Protection Act, '
-                  '2023 is real and applies to a clinic handling patients\' '
-                  'personal data, but this app does not tell you what it '
-                  'requires of you, does not generate a consent notice, and '
-                  'is not a compliance certificate. Take your own advice.',
+              'No legal advice. $privacyLawNote This app does not tell you '
+                  'what either requires of you, does not generate a consent '
+                  'notice, and is not a compliance certificate. Take your own '
+                  'advice.',
             ].map(
               (line) => Padding(
                 padding: const EdgeInsets.only(bottom: 10),

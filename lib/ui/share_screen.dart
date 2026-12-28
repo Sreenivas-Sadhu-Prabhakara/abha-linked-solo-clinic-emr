@@ -253,11 +253,11 @@ class _DisclosureFormState extends State<_DisclosureForm> {
         ),
         const SizedBox(height: 4),
         Text(
-          'Optional, and entirely for the clinic\'s own records. Under the '
-          'Digital Personal Data Protection Act, 2023 a clinic is accountable '
-          'for the personal data it handles, and "who did we give this to" is '
-          'the first question in any complaint. This is your notebook answer '
-          'to it — not a legal filing and not an ABDM consent artefact.',
+          'Optional, and entirely for the clinic\'s own records. A clinic is '
+          'accountable for the personal data it handles, and "who did we give '
+          'this to" is the first question in any complaint. This is your '
+          'notebook answer to it — not a legal filing and not an ABDM consent '
+          'artefact. $privacyLawNote',
           style: Theme.of(context).textTheme.bodyMedium,
         ),
         const SizedBox(height: 12),
